@@ -1,0 +1,71 @@
+import random
+import time
+
+def ranged_input(statement , ranges=(0, 1)):
+    """Function to safely take integer input within a given range"""
+    while True:
+        try:
+            #Ask user for input with a range and check if it is inside the allowed range
+            x = int(input(f"{statement} from {ranges[0]} to {ranges[1]} : ").strip())
+            if ranges[0] <= x <= ranges[1]:
+                return x
+            else:
+                print("Please consider range ⚠️")
+        except ValueError:
+            # Handles case where input is not an integer
+            print("Please enter numbers only ⚠️ !")
+
+def dice_roller(total_dices):
+    """Function to roll given number of dices and return their values"""
+    possible_nums = (1, 2, 3, 4, 5, 6)  # Possible outcomes of a dice
+    nums = []
+    for dice_num in range(total_dices):
+        print("Rolling ...")
+        time.sleep(1)  # Small delay to show real dice rolling effect
+        value = random.choice(possible_nums)  # Randomly pick dice value
+        print(f"Dice - {dice_num + 1} 🎲 : {value}")
+        nums.append(value)
+    return nums
+
+def dice_total_displayer(nums):
+    """Function to display total sum of dice values if more than one dice is rolled"""
+    if len(nums) > 1:
+        total = sum(nums)
+        print(f"All dices 🎲 made total sum of {total}")
+
+def options_choice():
+    """Function to display menu options and return user's choice"""
+    print("\nOptions : ")
+    print("1. Roll again same number of dices\n2. Roll again different number of dices\n3. Exit\n")
+    return ranged_input("Enter option" , ranges=(1, 3))
+
+def dice_roll_generator(sameDice = False):
+    """Main game loop that handles dice rolling and menu choices"""
+    while True:
+        # Ask for number of dices only if not rolling the same number of dices as previous
+        if not(sameDice):
+            dices = ranged_input("Enter number of dices you want", ranges=(1, 50))
+        
+        # Roll the dice and display individual results
+        nums = dice_roller(dices)
+        
+        # Display total if multiple dice rolled i.e(more than one)
+        dice_total_displayer(nums)
+        
+        # Ask user for the next action
+        check = options_choice()
+        
+        if check == 3:
+            # Exit the game
+            print("Thank you !")
+            return
+        if check == 1:
+            # Rolls the same number of dices
+            sameDice = True
+        if check == 2:
+            # Ask for new dice count in next loop iteration
+            sameDice = False
+
+# Start the dice rolling game
+if __name__ == "__main__":
+  dice_roll_generator()
