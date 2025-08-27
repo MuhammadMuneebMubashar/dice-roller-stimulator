@@ -14,18 +14,18 @@ def ranged_input(statement , ranges=(0, 1)):
         except ValueError:
             # Handles case where input is not an integer
             print("Please enter numbers only ⚠️ !")
+def show_results(nums):
+    for dice_num , value in enumerate(nums):
+        print("Rolling ...")
+        # Small delay to show real dice rolling effect
+        time.sleep(1) 
+        print(f"Dice - {dice_num + 1} 🎲 : {value}")
 
 def dice_roller(total_dices):
     """Function to roll given number of dices and return their values"""
-    possible_nums = (1, 2, 3, 4, 5, 6)  # Possible outcomes of a dice
-    nums = []
-    for dice_num in range(total_dices):
-        print("Rolling ...")
-        time.sleep(1)  # Small delay to show real dice rolling effect
-        value = random.choice(possible_nums)  # Randomly pick dice value
-        print(f"Dice - {dice_num + 1} 🎲 : {value}")
-        nums.append(value)
-    return nums
+    return [random.randint(1 , 6) for i in range(total_dices)]
+    # Randomly pick dice value total dices times
+
 
 def dice_total_displayer(nums):
     """Function to display total sum of dice values if more than one dice is rolled"""
@@ -36,7 +36,9 @@ def dice_total_displayer(nums):
 def options_choice():
     """Function to display menu options and return user's choice"""
     print("\nOptions : ")
-    print("1. Roll again same number of dices\n2. Roll again different number of dices\n3. Exit\n")
+    print("1. Roll again same number of dices")
+    print("2. Roll again different number of dices")
+    print("3. Exit\n")
     return ranged_input("Enter option" , ranges=(1, 3))
 
 def dice_roll_generator(sameDice = False):
@@ -48,6 +50,9 @@ def dice_roll_generator(sameDice = False):
         
         # Roll the dice and display individual results
         nums = dice_roller(dices)
+
+        #show all dices results
+        show_results(nums)
         
         # Display total if multiple dice rolled i.e(more than one)
         dice_total_displayer(nums)
